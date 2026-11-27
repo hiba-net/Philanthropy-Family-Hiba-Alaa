@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Philanthropy & Family — Hiba & Alaa</title>
+<style>
+:root{--bg1:#14110f;--bg2:#2a1d18;--ac:#e8b04a;--tx:#f6efe6;--mu:#b9ab9b;box-sizing:border-box;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#000;color:var(--tx);font-family:Georgia,"Times New Roman",serif}
+body{background:linear-gradient(135deg,var(--bg1),var(--bg2));transition:background 1.2s}
+body[data-th=em]{--bg1:#0c0c0e;--bg2:#2b1214;--ac:#d9473f}
+body[data-th=ma]{--bg1:#1d1233;--bg2:#0f3a4a;--ac:#ff7ac6}
+body[data-th=ph]{--bg1:#10261f;--bg2:#2c3a1c;--ac:#9be37a}
+body[data-th=fa]{--bg1:#2a1620;--bg2:#3b2418;--ac:#ffb38a}
+body[data-th=un]{--bg1:#1c1a2e;--bg2:#2a2418;--ac:#ffd36b}
+.s{position:absolute;inset:0;padding:5vh 6vw 9vh;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .9s,transform .9s,visibility .9s}
+.s.on{opacity:1;visibility:visible;transform:none}
+h1{font-size:clamp(3rem,10vw,9rem);line-height:1;letter-spacing:-.02em;font-weight:400}
+h2{font-size:clamp(2rem,5vw,4.4rem);line-height:1.08;font-weight:400}
+h3{font-size:clamp(1.4rem,2.6vw,2.4rem);font-weight:400;color:var(--ac)}
+p,.t{font-size:clamp(1.2rem,2.4vw,2.2rem);line-height:1.4;color:var(--tx)}
+.mu{color:var(--mu)}.c{text-align:center;align-items:center}
+.r{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.r.on{opacity:1;transform:none}
+.big{font-style:italic;font-size:clamp(1.6rem,3.6vw,3.4rem);line-height:1.3;max-width:22em}
+.words{display:flex;gap:3vw;flex-wrap:wrap;justify-content:center}
+.words span{font-size:clamp(2rem,6vw,5.5rem);font-style:italic}
+.words span+span::before{content:"—";margin-right:3vw;color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:.8vw;margin-top:2vh}
+.chip{border:2px solid var(--ac);border-radius:99px;padding:.4em 1.1em;font-size:clamp(1rem,1.8vw,1.7rem);color:var(--tx)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5vw}
+.card{border-left:6px solid var(--ac);padding:2vh 2vw;background:#ffffff0d}
+.card .i{font-size:clamp(3rem,7vw,6rem)}
+/* argument */
+.split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.split>div{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;transition:flex .8s}
+.fam{background:linear-gradient(160deg,#4a1d2a,#2a1620)}.phi{background:linear-gradient(200deg,#1d4a2c,#10261f)}
+.vs{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:clamp(3rem,9vw,8rem);font-style:italic;color:#fff;text-shadow:0 0 40px var(--ac);z-index:2}
+.split .ico{font-size:clamp(4rem,10vw,9rem)}
+.crack{position:absolute;left:calc(50% - 2px);top:0;bottom:0;width:4px;background:#fff;box-shadow:0 0 30px #fff;z-index:1}
+/* slots */
+.slot{position:relative;border-radius:6px;overflow:hidden;background:#ffffff12;border:2px dashed #ffffff40;display:flex;align-items:center;justify-content:center;min-height:20vh;color:var(--mu);font-size:1.1rem;text-align:center}
+.slot.full{border:none;background:none}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.photo{aspect-ratio:4/5;max-height:46vh;margin:0 auto}
+.photo.sq{aspect-ratio:1;max-height:24vh}
+.ub{display:none;position:absolute;right:8px;top:8px;background:var(--ac);color:#111;padding:.35em .9em;border-radius:99px;font:600 .9rem system-ui,sans-serif;cursor:pointer;z-index:3}
+.slot.empty .ub,body.edit .ub,.pl.empty .ub{display:inline-block}
+.ub input{display:none}
+.player{display:flex;align-items:center;gap:1vw;background:#00000066;border:1px solid #ffffff30;border-radius:14px;padding:1.2vh 1.4vw;position:relative;font:1rem system-ui,sans-serif}
+.player button{width:3.4rem;height:3.4rem;border-radius:50%;border:0;background:var(--ac);color:#111;font-size:1.4rem;cursor:pointer}
+.player input[type=range]{accent-color:var(--ac)}
+.player .sk{flex:1}.player .vl{width:90px}
+.player .nm{position:absolute;left:1.4vw;bottom:-1.7em;font-size:.8rem;color:var(--mu)}
+.player .ub{position:static}
+.lyr{margin-top:2vh;min-height:26vh;max-height:44vh;overflow:auto;border-left:5px solid var(--ac);padding:1vh 1.5vw;background:#ffffff0a;position:relative}
+.lyr .ln{font-size:clamp(1.1rem,2vw,1.8rem);line-height:1.4;padding:.1em .3em;border-radius:4px;cursor:pointer;transition:all .3s;color:#ffffff99}
+.lyr .ln.hl{background:var(--ac);color:#111;transform:scale(1.02);transform-origin:left}
+.lyr textarea{display:none;width:100%;min-height:30vh;background:#000a;color:#fff;font:1.2rem Georgia,serif;border:1px solid var(--ac);padding:.5em}
+.lyr.ed textarea{display:block}.lyr.ed .lines{display:none}
+.lyr .le{display:none;position:sticky;float:right;top:0;background:#fff;color:#111;border:0;border-radius:99px;padding:.3em .9em;font:600 .85rem system-ui;cursor:pointer}
+body.edit .lyr .le{display:block}
+.ph{color:#ffffff66;font-style:italic}
+[contenteditable=true]{outline:2px dashed #ffffff55;outline-offset:3px}
+.vwrap{position:relative;width:min(90vw,150vh);aspect-ratio:16/9;margin:0 auto}
+.vwrap video{width:100%;height:100%;background:#000;border-radius:10px;object-fit:contain}
+.vwrap .slot{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:10px}
+.vwrap .slot.empty{pointer-events:auto}.vwrap .slot:not(.empty){background:none;border:0}
+.vwrap .slot .ub{pointer-events:auto}
+.bigplay{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(1.4rem,3vw,2.6rem);padding:.5em 1.4em;border:0;border-radius:99px;background:var(--ac);color:#111;cursor:pointer;font-family:inherit}
+.bigplay.h{display:none}
+/* chrome */
+#bar{position:fixed;left:0;top:0;height:5px;background:var(--ac);width:0;transition:width .6s;z-index:20}
+#ctl{position:fixed;bottom:calc(1.5vh + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:20;opacity:.35;transition:opacity .3s;font:1rem system-ui,sans-serif}
+#ctl:hover,#ctl:focus-within{opacity:1}
+#ctl button{background:#000a;color:#fff;border:1px solid #ffffff55;border-radius:99px;padding:.5em 1.1em;cursor:pointer;font:inherit}
+#ctl button:focus-visible,.player button:focus-visible{outline:3px solid #fff}
+#cnt{color:var(--mu);min-width:4.5em;text-align:center}
+body.edit #eb{background:var(--ac);color:#111}
+@media(max-width:700px){.row,.cards{grid-template-columns:1fr}.s{overflow:auto}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style></head><body data-th="un">
+<div id="bar"></div>
+
+<!-- 1 INTRO -->
+<section class="s c" data-th="un"><h1>Hiba &amp; Alaa</h1><h2 class="r" style="margin-top:4vh;color:var(--ac);letter-spacing:.08em">PHILANTHROPY &amp; FAMILY</h2></section>
+
+<!-- 2 ARGUMENT -->
+<section class="s" data-th="un" style="padding:0">
+ <div class="split">
+  <div class="fam r"><div class="ico">🏠</div><h2>Family</h2><h3>Hiba</h3></div>
+  <div class="phi r"><div class="ico">🤝</div><h2>Philanthropy</h2><h3>Alaa</h3></div>
+ </div>
+ <div class="crack r"></div><div class="vs r">VS</div>
+</section>
+
+<!-- 3 ALAA title -->
+<section class="s c" data-th="ph"><h3>Alaa</h3><h1 style="font-size:clamp(3rem,9vw,8rem)">Philanthropy</h1><p class="r mu" style="margin-top:3vh">Prove it.</p></section>
+
+<!-- 4 definition -->
+<section class="s" data-th="ph"><h3>Definition</h3>
+ <p class="big" data-e="a_def" style="margin:2vh 0">Philanthropy: giving time, money or resources to improve other people’s lives.</p>
+ <h3 class="r" style="margin-top:3vh">Why it matters</h3>
+ <p class="r t" data-e="a_imp">A fairer, more caring world.</p></section>
+
+<!-- 5 help -->
+<section class="s" data-th="ph"><h2 style="margin-bottom:4vh" data-e="a_h">Where philanthropy helps</h2>
+ <div class="cards">
+  <div class="card r"><div class="i">🤝</div><h3>Helping people in need</h3><p data-e="a_c1" class="mu">Food, shelter, support</p></div>
+  <div class="card r"><div class="i">📚</div><h3>Supporting education</h3><p data-e="a_c2" class="mu">Schools, learning, opportunity</p></div>
+  <div class="card r"><div class="i">🏥</div><h3>Supporting healthcare</h3><p data-e="a_c3" class="mu">Care, medicine, wellbeing</p></div>
+ </div></section>
+
+<!-- 6 Eminem foundation -->
+<section class="s" data-th="ph"><div class="row">
+ <div><h3>Eminem</h3><h2 data-e="a_em">Marshall Mathers Foundation</h2>
+  <p class="r mu" data-e="a_em2" style="margin-top:2vh">Supporting children, young people and families in need.</p></div>
+ <div class="slot photo" data-k="emP" data-t="image">Eminem photo</div></div></section>
+
+<!-- 7 Marina -->
+<section class="s" data-th="ph"><div class="row">
+ <div class="slot photo" data-k="maP" data-t="image">Marina photo</div>
+ <div><h3>Marina Diamandis</h3><h2 data-e="a_ma">Her philanthropic activities</h2>
+  <p class="r mu" data-e="a_ma2" style="margin-top:2vh">Edit this line to add her activities.</p></div></div></section>
+
+<!-- 8 Hiba family words -->
+<section class="s c" data-th="fa"><h3>Hiba</h3><h2 style="margin-bottom:5vh">Family</h2>
+ <div class="words r"><span>Love</span><span>Support</span><span>Protection</span><span>Belonging</span></div></section>
+
+<!-- 9 complicated -->
+<section class="s c" data-th="fa"><p class="big" data-e="h_c1">A father, a mother, siblings, love and support. But is it really that simple?</p>
+ <p class="big r" style="margin-top:5vh;color:var(--ac)" data-e="h_c2">Complicated relationships. Different experiences. Expectations, conflicts, emotions.</p></section>
+
+<!-- 10 Eminem -->
+<section class="s" data-th="em"><div class="row" style="grid-template-columns:.8fr 1.4fr;align-items:start">
+ <div><h3>Eminem — Mockingbird</h3>
+  <div class="slot photo sq" data-k="emP" data-t="image" style="margin-bottom:1.5vh">Eminem photo</div>
+  <p data-e="e_info" style="font-size:clamp(1rem,1.8vw,1.7rem)">Difficult childhood. Complicated family environment. A father writing to his daughter Hailie.</p></div>
+ <div><div class="player" data-k="emA" data-t="audio"></div>
+  <div class="lyr" data-k="emL"></div>
+  <div class="chips"><span class="chip r">Childhood experiences</span><span class="chip r">Fatherhood</span><span class="chip r">Protection</span><span class="chip r">Emotional support</span><span class="chip r">Breaking the cycle</span></div></div>
+</div></section>
+
+<!-- 11 Marina -->
+<section class="s" data-th="ma"><div class="row" style="grid-template-columns:.8fr 1.4fr;align-items:start">
+ <div><h3>Marina and the Diamonds — The Family Jewels</h3>
+  <div class="slot photo sq" data-k="maP" data-t="image" style="margin-bottom:1.5vh">Marina photo</div>
+  <p data-e="m_info" style="font-size:clamp(1rem,1.8vw,1.7rem)">Complicated family patterns. Problems that pass from one generation to another.</p></div>
+ <div><div class="player" data-k="maA" data-t="audio"></div>
+  <div class="lyr" data-k="maL"></div>
+  <div class="chips"><span class="chip r">Family relationships</span><span class="chip r">Inherited problems</span><span class="chip r">Generational patterns</span><span class="chip r">Family identity</span><span class="chip r">Breaking the cycle</span></div></div>
+</div></section>
+
+<!-- 12 conclusion songs -->
+<section class="s" data-th="fa"><div class="row" style="align-items:stretch">
+ <div class="card" style="border-color:#d9473f"><h3 style="color:#ff8a82">Mockingbird</h3><p data-e="c_m">A father trying to give his children a better life than the one he experienced.</p></div>
+ <div class="card" style="border-color:#ff7ac6"><h3 style="color:#ff9fd6">The Family Jewels</h3><p data-e="c_f">Questioning family patterns and the possibility of breaking the cycle.</p></div></div></section>
+
+<!-- 13 quote -->
+<section class="s c" data-th="fa"><p class="big" data-e="h_q">“Family is not simply about sharing a name or living under the same roof. It’s about relationships, experiences, emotions and the influence we have on one another.”</p></section>
+
+<!-- 14 together -->
+<section class="s c" data-th="un"><div class="words" style="margin-bottom:5vh"><span>Family</span><span style="color:var(--ac)">Philanthropy</span></div>
+ <h1 class="r" style="font-size:clamp(2.4rem,7vw,6.5rem)">Two different topics.<br>One important message.</h1>
+ <p class="r mu" style="margin-top:4vh" data-e="f_t">Both deserve attention. Neither should be dismissed.</p></section>
+
+<!-- 15 cats -->
+<section class="s c" data-th="un"><div class="vwrap" data-k="catV" data-t="video"></div></section>
+
+<div id="ctl"><button id="pv" aria-label="Previous">◀ Back</button><span id="cnt"></span><button id="nx" aria-label="Next">Next ▶</button><button id="fs">Full screen</button><button id="eb" title="Edit text, lyrics and uploads (E)">Edit (E)</button></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const dbp=new Promise(res=>{try{const r=indexedDB.open('pf-presentation',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+async function idb(m,k,v){const d=await dbp;if(!d)return;return new Promise(res=>{try{const o=d.transaction('k',m==='get'?'readonly':'readwrite').objectStore('k');const q=m==='get'?o.get(k):o.put(v,k);q.onsuccess=()=>res(q.result);q.onerror=()=>res()}catch(e){res()}})}
+const S=$$('.s'),media={};let cur=0;
+
+/* editable text */
+$$('[data-e]').forEach(async el=>{const v=await idb('get','t:'+el.dataset.e);if(v!=null)el.textContent=v;
+ el.addEventListener('input',()=>idb('set','t:'+el.dataset.e,el.textContent))});
+
+/* upload helper */
+function ub(k,t,cb){const l=document.createElement('label');l.className='ub';l.textContent=t==='image'?'Upload photo':t==='audio'?'Upload audio':'Upload video';
+ const i=document.createElement('input');i.type='file';i.accept=t+'/*';l.append(i);
+ i.onchange=async()=>{const f=i.files[0];if(!f)return;await idb('set','m:'+k,f);cb(f)};return l}
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+
+/* image slots */
+$$('.slot[data-t=image]').forEach(sl=>{const k=sl.dataset.k,ph=sl.textContent;sl.textContent='';sl.classList.add('empty');
+ const lab=document.createElement('span');lab.textContent=ph;sl.append(lab);
+ const show=f=>{sl.querySelector('img')?.remove();const im=new Image();im.src=URL.createObjectURL(f);im.alt=ph;sl.prepend(im);sl.classList.remove('empty');lab.style.display='none'};
+ sl.append(ub(k,'image',f=>$$('.slot[data-k='+k+']').forEach(s=>s._show(f))));sl._show=show;
+ idb('get','m:'+k).then(f=>f&&show(f))});
+
+/* audio players */
+$$('.player').forEach(p=>{const k=p.dataset.k;p.classList.add('empty');
+ p.innerHTML='<button aria-label="Play or pause" disabled>▶</button><input class="sk" type="range" min="0" max="100" value="0" aria-label="Seek"><span class="tm">0:00</span><span aria-hidden="true">🔊</span><input class="vl" type="range" min="0" max="1" step=".05" value="1" aria-label="Volume"><span class="nm"></span>';
+ const a=new Audio();a.preload='auto';media[k]=a;const b=$('button',p),sk=$('.sk',p),tm=$('.tm',p),nm=$('.nm',p);
+ const load=f=>{a.src=URL.createObjectURL(f);b.disabled=false;p.classList.remove('empty');nm.textContent=f.name||''};
+ p.append(ub(k,'audio',load));idb('get','m:'+k).then(f=>f&&load(f));
+ b.onclick=()=>a.paused?a.play():a.pause();
+ a.onplay=()=>b.textContent='❚❚';a.onpause=a.onended=()=>b.textContent='▶';
+ a.ontimeupdate=()=>{sk.value=a.duration?a.currentTime/a.duration*100:0;tm.textContent=fmt(a.currentTime)+' / '+fmt(a.duration)};
+ sk.oninput=()=>{if(a.duration)a.currentTime=sk.value/100*a.duration};
+ $('.vl',p).oninput=e=>a.volume=e.target.value});
+
+/* video */
+$$('.vwrap').forEach(w=>{const k=w.dataset.k,v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='auto';media[k]=v;
+ const sl=document.createElement('div');sl.className='slot empty';sl.innerHTML='<span>Upload the dancing cats video</span>';
+ const bp=document.createElement('button');bp.className='bigplay h';bp.textContent='▶ Play';
+ const load=f=>{v.src=URL.createObjectURL(f);sl.classList.remove('empty');sl.querySelector('span').style.display='none';bp.classList.remove('h')};
+ sl.append(ub(k,'video',load));w.append(v,sl,bp);idb('get','m:'+k).then(f=>f&&load(f));
+ bp.onclick=()=>v.play();v.onplay=()=>bp.classList.add('h');v.onpause=()=>{if(v.currentTime===0||v.ended)bp.classList.remove('h')}});
+
+/* lyrics */
+$$('.lyr').forEach(async el=>{const k='l:'+el.dataset.k;let d=(await idb('get',k))||{t:'',h:[]};
+ el.innerHTML='<button class="le">Edit lyrics</button><div class="lines"></div><textarea placeholder="Paste or type the selected lines here, one per line"></textarea>';
+ const L=$('.lines',el),T=$('textarea',el),B=$('.le',el);
+ const draw=()=>{L.innerHTML='';const ls=d.t.split('\n').filter(x=>x.trim());if(!ls.length){L.innerHTML='<div class="ph">Press E, then “Edit lyrics” to enter the lines you will analyse.</div>';return}
+  ls.forEach((x,i)=>{const n=document.createElement('div');n.className='ln'+(d.h.includes(i)?' hl':'');n.textContent=x;
+   n.onclick=()=>{d.h=d.h.includes(i)?d.h.filter(j=>j!==i):[...d.h,i];n.classList.toggle('hl');idb('set',k,d)};L.append(n)})};
+ B.onclick=()=>{if(el.classList.toggle('ed')){T.value=d.t;T.focus();B.textContent='Done'}else{d.t=T.value;d.h=[];idb('set',k,d);draw();B.textContent='Edit lyrics'}};
+ draw()});
+
+/* navigation */
+function show(i,all){cur=i;S.forEach((s,j)=>{s.classList.toggle('on',j===i);if(j===i)$$('.r',s).forEach(r=>r.classList.toggle('on',!!all))});
+ document.body.dataset.th=S[i].dataset.th;
+ Object.values(media).forEach(m=>{if(!S[i].contains(m.closest?.('.s')||document.body)&&!m.paused)m.pause()});
+ Object.entries(media).forEach(([k,m])=>{const host=$('[data-k='+k+']');if(host&&!S[i].contains(host))m.pause()});
+ $('#bar').style.width=(i+1)/S.length*100+'%';$('#cnt').textContent=(i+1)+' / '+S.length}
+function next(){const h=$$('.r:not(.on)',S[cur])[0];if(h)h.classList.add('on');else if(cur<S.length-1)show(cur+1,false)}
+function prev(){const o=$$('.r.on',S[cur]);if(o.length)o.pop().classList.remove('on');else if(cur>0)show(cur-1,true)}
+$('#nx').onclick=next;$('#pv').onclick=prev;
+const fs=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+$('#fs').onclick=fs;
+const ed=()=>{const on=document.body.classList.toggle('edit');$$('[data-e]').forEach(e=>e.contentEditable=on)};
+$('#eb').onclick=ed;
+addEventListener('keydown',e=>{const t=e.target;if(t.isContentEditable||/TEXTAREA|INPUT/.test(t.tagName)&&t.type!=='range')return;
+ if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!/BUTTON/.test(t.tagName))){e.preventDefault();next()}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+ else if(e.key==='f'||e.key==='F')fs();else if(e.key==='e'||e.key==='E')ed();
+ else if(e.key==='Home')show(0,false);else if(e.key==='End')show(S.length-1,true)});
+show(0,false);
+</script></body></html>
